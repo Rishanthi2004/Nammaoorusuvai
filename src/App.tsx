@@ -21,14 +21,15 @@ import { Navbar } from './components/Navbar';
 import { PreOrderWorkspace } from './components/PreOrderWorkspace';
 import { RestaurantMap } from './components/RestaurantMap';
 import { VegBadge } from './components/VegBadge';
+import { DEFAULT_CATEGORIES, DEFAULT_MENU_ITEMS } from './data/defaultMenu';
 import type { AppView, CartItem, Category, MenuItem } from './types';
 import { getCategoryPalette } from './utils/categoryTheme';
 
 export default function App() {
   const [activeView, setActiveView] = useState<AppView>('storefront');
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
-  const [loadingMenu, setLoadingMenu] = useState(true);
+  const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(DEFAULT_MENU_ITEMS);
+  const [loadingMenu, setLoadingMenu] = useState(false);
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
@@ -46,13 +47,20 @@ export default function App() {
   const [contactError, setContactError] = useState('');
 
   const loadMenu = useCallback(async () => {
-    setLoadingMenu(true);
     try {
       const res = await fetch('/api/menu');
       if (!res.ok) return;
-      const data = (await res.json()) as { categories: Category[]; items: MenuItem[] };
-      setCategories(data.categories || []);
-      setMenuItems(data.items || []);
+      const contentType = res.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) return;
+      const data = (await res.json()) as { categories?: Category[]; items?: MenuItem[] };
+      if (Array.isArray(data?.categories) && data.categories.length > 0) {
+        setCategories(data.categories);
+      }
+      if (Array.isArray(data?.items) && data.items.length > 0) {
+        setMenuItems(data.items);
+      }
+    } catch {
+      // Keeps default menu if fetch fails (e.g. on static hosting like Vercel)
     } finally {
       setLoadingMenu(false);
     }
