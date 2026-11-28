@@ -2,6 +2,7 @@ import 'dotenv/config';
 import crypto from 'crypto';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import net from 'net';
 import path from 'path';
 import db, { initDatabase } from './server/db.ts';
 import { getTodayIsoDate, MEAL_SLOT_TIMES, parseSlotMinutes, type MealType } from './server/slots.ts';
@@ -13,7 +14,7 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '1mb' }));
 
 const SERVER_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
-const PORT = 3000;
+const DEFAULT_PORT = Number(process.env.PORT) || 3000;
 const PACKAGING_FEE = 20;
 
 interface SignedTokenPayload {
@@ -1238,6 +1239,39 @@ app.post('/api/admin/slots/toggle', requireAdmin, (req: Request, res: Response) 
   res.json({ ok: true, slots });
 });
 
+function checkPortInUse(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = new net.Socket();
+    socket.setTimeout(400);
+    socket.once('connect', () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once('error', () => {
+      socket.destroy();
+      resolve(false);
+    });
+    socket.once('timeout', () => {
+      socket.destroy();
+      resolve(false);
+    });
+    socket.connect(port, '127.0.0.1');
+  });
+}
+
+async function findAvailablePort(startPort: number, maxAttempts = 10): Promise<number> {
+  let port = startPort;
+  for (let i = 0; i < maxAttempts; i++) {
+    const inUse = await checkPortInUse(port);
+    if (!inUse) {
+      return port;
+    }
+    console.warn(`  ⚠️  Port ${port} is currently in use by another application. Checking port ${port + 1}...`);
+    port++;
+  }
+  return port;
+}
+
 async function startServer() {
   const isProd = process.env.NODE_ENV === 'production';
 
@@ -1256,8 +1290,20 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Banyan Table server listening on http://0.0.0.0:${PORT}`);
+  const port = process.env.PORT ? Number(process.env.PORT) : await findAvailablePort(DEFAULT_PORT);
+
+  const server = app.listen(port, '0.0.0.0', () => {
+    console.log(`\n  🍽️  Namma Ooru Suvai server running at:`);
+    console.log(`  ➜  Local:   http://localhost:${port}/`);
+    console.log(`  ➜  Network: http://127.0.0.1:${port}/\n`);
+  });
+
+  server.on('error', (err: NodeJS.ErrnoException) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error(`\n[Error] Port ${port} is already in use. You can specify a different port using the PORT env variable.\n`);
+    } else {
+      console.error(`Server failed to start on port ${port}:`, err.message);
+    }
   });
 }
 

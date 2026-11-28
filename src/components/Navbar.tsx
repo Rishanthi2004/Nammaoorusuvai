@@ -49,10 +49,10 @@ export function Navbar({
           className="flex min-w-0 items-center gap-2 text-[#1F2421] transition-opacity hover:opacity-85 sm:gap-2.5"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#E85D04] to-[#F59E0B] font-display text-base font-semibold text-white shadow-xs sm:h-9 sm:w-9 sm:text-lg">
-            B
+            K
           </span>
           <span className="truncate font-display text-lg font-semibold tracking-tight sm:text-xl">
-            Banyan Table
+            Kaveri Kitchen
           </span>
         </a>
 

@@ -436,7 +436,7 @@ export function AdminDashboard({ onBackToStore, onMenuUpdated }: AdminDashboardP
         </button>
 
         <div className="rounded-2xl border border-[#FFD8A8] bg-white p-8">
-          <p className="text-xs font-semibold text-[#E85D04]">Banyan Table · Admin</p>
+          <p className="text-xs font-semibold text-[#E85D04]">Kaveri Kitchen · Admin</p>
           <h1 className="mt-1 font-display text-2xl font-medium text-[#1F2421]">
             {needsSetup ? 'Set Admin Password' : 'Admin Dashboard Sign In'}
           </h1>

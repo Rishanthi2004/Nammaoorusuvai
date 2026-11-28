@@ -230,45 +230,31 @@ export default function App() {
 
               {/* Centered Hero Copy */}
               <div className="relative z-10 flex h-full items-center justify-center px-[21%] py-14 sm:px-[22%] md:px-[18%] md:py-8">
-                <div className="mx-auto max-w-[235px] text-center sm:max-w-md lg:max-w-lg">
-                  <h1 className="flex flex-wrap items-center justify-center gap-x-[0.26em] font-display text-[26px] leading-[1.18] font-semibold tracking-tight text-[#1F2421] sm:text-4xl lg:text-5xl">
-                    {['Namma', 'Ooru', 'Suvai'].map((word, idx) => (
-                      <motion.span
-                        key={word}
-                        initial={{ opacity: 0, y: 16, filter: 'blur(4px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{
-                          duration: 0.45,
-                          delay: 0.08 + idx * 0.14,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="inline-block"
-                      >
-                        {word}
-                      </motion.span>
-                    ))}
+                <div className="mx-auto max-w-[245px] text-center sm:max-w-md lg:max-w-lg">
+                  {/* Continuous Repeating Hero Title */}
+                  <h1
+                    aria-label="Namma Ooru Suvai"
+                    className="flex min-h-[1.25em] flex-wrap items-center justify-center gap-x-[0.28em] font-display text-[26px] leading-[1.18] font-bold tracking-tight text-[#14532D] sm:text-4xl lg:text-5xl"
+                  >
+                    <span className="inline-block animate-namma-word-0">
+                      Namma
+                    </span>
+                    <span className="inline-block animate-namma-word-1">
+                      Ooru
+                    </span>
+                    <span className="inline-block animate-namma-word-2">
+                      Suvai
+                    </span>
                   </h1>
 
                   <p
                     lang="ta"
                     style={{ fontFamily: '"Noto Sans Tamil", var(--font-sans)' }}
-                    className="mt-2 flex flex-wrap items-center justify-center gap-x-[0.3em] text-base font-semibold text-[#E85D04] sm:mt-3 sm:text-xl lg:text-2xl"
+                    className="mt-2 flex min-h-[1.3em] flex-wrap items-center justify-center gap-x-[0.3em] text-base font-semibold text-[#C2410C] sm:mt-3 sm:text-xl lg:text-2xl"
                   >
-                    {['நம்ம', 'ஊரு', 'சுவை'].map((word, idx) => (
-                      <motion.span
-                        key={word}
-                        initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                        transition={{
-                          duration: 0.45,
-                          delay: 0.54 + idx * 0.14,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="inline-block"
-                      >
-                        {word}
-                      </motion.span>
-                    ))}
+                    <span className="inline-block animate-namma-tamil">
+                      நம்ம ஊரு சுவை
+                    </span>
                   </p>
 
                   <p className="mx-auto mt-2 flex flex-wrap items-center justify-center gap-x-[0.28em] text-xs font-medium leading-relaxed text-[#5A625C] sm:mt-3 sm:text-base">
@@ -597,7 +583,7 @@ export default function App() {
                 <div className="group overflow-hidden rounded-2xl border border-[#F3E6D3] bg-white shadow-xs transition-shadow duration-300 hover:shadow-lg hover:shadow-[#E85D04]/10">
                   <img
                     src="/assets/aistudio/12542161e0c9b5858ee3399e3c14e08c_4e7b1a23.jpg"
-                    alt="Banyan Table restaurant dining room in Mylapore, Chennai"
+                    alt="Kaveri Kitchen restaurant dining room in Mylapore, Chennai"
                     className="h-52 w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:aspect-[4/3] sm:h-auto"
                   />
                 </div>
@@ -665,7 +651,7 @@ export default function App() {
                       <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#15803D]" />
                       <div className="min-w-0 flex-1 text-xs sm:text-sm">
                         <p className="font-semibold text-[#1F2421]">Email</p>
-                        <p className="mt-0.5 truncate text-[#5A625C]">hello@banyantable.in</p>
+                        <p className="mt-0.5 truncate text-[#5A625C]">hello@kaverikitchen.in</p>
                       </div>
                     </div>
                   </motion.div>
@@ -784,7 +770,7 @@ export default function App() {
       <footer className="border-t border-[#F3E6D3] bg-[#FFFBF4]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 text-xs text-[#5A625C] sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-sm font-semibold text-[#E85D04]">Banyan Table</span>
+            <span className="font-display text-sm font-semibold text-[#E85D04]">Kaveri Kitchen</span>
             <span className="hidden sm:inline">· Mylapore, Chennai</span>
           </div>
 

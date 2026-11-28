@@ -6,7 +6,7 @@ export function RestaurantMap() {
       <div className="relative h-52 w-full bg-[#FFFBF4] sm:h-64">
         <img
           src="/src/assets/images/map_mylapore_chennai_1795857513930.jpg"
-          alt="Map showing Banyan Table near Kapaleeshwarar Temple and Luz Church Road in Mylapore, Chennai"
+          alt="Map showing Kaveri Kitchen near Kapaleeshwarar Temple and Luz Church Road in Mylapore, Chennai"
           loading="lazy"
           className="h-full w-full object-cover object-center"
         />

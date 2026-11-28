@@ -37,3 +37,108 @@
     scroll-behavior: auto;
   }
 }
+
+/* Continuous repeating hero text animation for "Namma Ooru Suvai" */
+@keyframes nammaWord0 {
+  0%, 2% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  14%, 74% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+  86%, 100% {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes nammaWord1 {
+  0%, 10% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  22%, 74% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+  86%, 100% {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes nammaWord2 {
+  0%, 18% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+  30%, 74% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+  86%, 100% {
+    opacity: 0;
+    transform: translateY(-8px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes nammaTamilSub {
+  0%, 26% {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+  36%, 74% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+  }
+  86%, 100% {
+    opacity: 0;
+    transform: translateY(-6px);
+    filter: blur(3px);
+  }
+}
+
+.animate-namma-word-0 {
+  animation: nammaWord0 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.animate-namma-word-1 {
+  animation: nammaWord1 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.animate-namma-word-2 {
+  animation: nammaWord2 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+.animate-namma-tamil {
+  animation: nammaTamilSub 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-namma-word-0,
+  .animate-namma-word-1,
+  .animate-namma-word-2,
+  .animate-namma-tamil {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

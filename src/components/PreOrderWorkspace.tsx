@@ -351,7 +351,7 @@ export function PreOrderWorkspace({
           key: orderData.keyId,
           amount: orderData.amountPaise,
           currency: 'INR',
-          name: 'Banyan Table',
+          name: 'Kaveri Kitchen',
           description: `Pickup Pre-Order · ${mealType} (${selectedSlot})`,
           order_id: orderData.razorpayOrderId,
           prefill: { name: customerName.trim(), contact: customerPhone.trim() },
@@ -958,7 +958,7 @@ export function PreOrderWorkspace({
                         <QrCode className="h-9 w-9 text-[#15803D]" strokeWidth={1.4} />
                       </div>
                       <div className="text-xs text-[#5A625C]">
-                        <p className="font-semibold text-[#1F2421]">banyantable@okaxis</p>
+                        <p className="font-semibold text-[#1F2421]">kaverikitchen@okaxis</p>
                         <p className="mt-0.5">Scan in {upiApp} and tap Confirm.</p>
                       </div>
                     </div>
@@ -1050,7 +1050,7 @@ export function PreOrderWorkspace({
             <div className="flex items-center justify-between border-b border-[#F3DFC1] bg-[#FFF4E6] px-6 py-4 text-[#1F2421]">
               <div>
                 <p className="text-xs font-semibold text-[#E85D04]">Razorpay Pre-Order Checkout</p>
-                <p className="font-display text-lg font-medium">Banyan Table</p>
+                <p className="font-display text-lg font-medium">Kaveri Kitchen</p>
               </div>
               <p className="text-lg font-semibold tabular-nums">₹{razorpayModal.total}</p>
             </div>
